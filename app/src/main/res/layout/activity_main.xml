@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.navigationrail.NavigationRailView
+        android:id="@+id/rail"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/rail" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2">
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+                <TextView android:id="@+id/text_gps" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GPS" android:textSize="15sp" />
+                <TextView android:id="@+id/text_network" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Internet" android:textSize="15sp" />
+                <TextView android:id="@+id/bestprovider" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Best provider: -" android:textSize="15sp" />
+                <TextView android:id="@+id/latitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Latitude: -" android:textSize="15sp" />
+                <TextView android:id="@+id/longitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Longitude: -" android:textSize="15sp" />
+                <TextView android:id="@+id/weather" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pogoda: -" android:textSize="15sp" />
+                <TextView android:id="@+id/archivaldata" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Historia:\n" android:textSize="15sp" />
+                </LinearLayout>
+            </ScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3" />
+    </LinearLayout>
+</LinearLayout>
